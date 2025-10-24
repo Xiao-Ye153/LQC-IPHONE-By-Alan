@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>IQC iPhone</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
+      background: linear-gradient(135deg, 
+        #ff6b6b, #ffa726, #ffee58, #66bb6a, 
+        #26c6da, #42a5f5, #7e57c2);
+      background-size: 400% 400%;
+      animation: gradientBG 8s ease infinite;
+      color: #333333;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      -webkit-font-smoothing: antialiased;
+    }
+    
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    
+    .container {
+      width: 100%;
+      max-width: 400px;
+    }
+    
+    .card {
+      background: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      padding: 30px 25px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+      backdrop-filter: blur(10px);
+    }
+    
+    .header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    
+    .profile-container {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 15px;
+    }
+    
+    .profile-image {
+      width: 80px;
+      height: 80px;
+      border-radius: 20px;
+      object-fit: cover;
+      border: 3px solid white;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .profile-image:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+    }
+    
+    .change-profile-btn {
+      position: absolute;
+      bottom: -5px;
+      right: -5px;
+      background: #42a5f5;
+      color: white;
+      border: 2px solid white;
+      border-radius: 50%;
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+    
+    .profile-input {
+      display: none;
+    }
+    
+    .title {
+      font-size: 24px;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: #333333;
+    }
+    
+    .subtitle {
+      font-size: 14px;
+      color: #666666;
+      font-weight: 400;
+    }
+    
+    .input-group {
+      margin-bottom: 20px;
+    }
+    
+    .input-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: #555555;
+      margin-bottom: 8px;
+      padding-left: 5px;
+    }
+    
+    .input-field {
+      width: 100%;
+      padding: 14px 16px;
+      background: #f8f8f8;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      color: #333333;
+      font-size: 16px;
+      transition: all 0.2s ease;
+    }
+    
+    .input-field:focus {
+      outline: none;
+      border-color: #42a5f5;
+      background: #ffffff;
+      box-shadow: 0 0 0 2px rgba(66, 165, 245, 0.1);
+    }
+    
+    .input-field::placeholder {
+      color: #999999;
+    }
+    
+    .btn {
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(45deg, 
+        #ff6b6b, #ffa726, #ffee58, #66bb6a, 
+        #26c6da, #42a5f5, #7e57c2, #ec407a,
+        #8d6e63, #78909c);
+      border: none;
+      border-radius: 8px;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-top: 10px;
+      background-size: 200% 200%;
+      animation: gradientShift 3s ease infinite;
+    }
+    
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+    }
+    
+    .btn:active {
+      transform: translateY(0);
+    }
+    
+    .loading {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 0;
+    }
+    
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border: 3px solid rgba(66, 165, 245, 0.2);
+      border-top: 3px solid #42a5f5;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin-bottom: 20px;
+    }
+    
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    
+    .loading-text {
+      font-size: 14px;
+      color: #666666;
+    }
+    
+    .result {
+      display: none;
+      text-align: center;
+    }
+    
+    .result-title {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      color: #333333;
+    }
+    
+    .result-image {
+      max-width: 100%;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      border: 1px solid #e0e0e0;
+    }
+    
+    .btn-secondary {
+      background: transparent;
+      border: 1px solid #42a5f5;
+      color: #42a5f5;
+      margin-top: 5px;
+    }
+    
+    .btn-secondary:hover {
+      background: rgba(66, 165, 245, 0.1);
+    }
+    
+    .fade-in {
+      animation: fadeIn 0.3s ease;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card fade-in" id="mainCard">
+      <div class="header">
+        <div class="profile-container">
+          <!-- FOTO PROFIL ALAN DARI IMGUR -->
+          <img src="https://i.imgur.com/AEDgPhm.jpg" 
+               alt="Profile" 
+               class="profile-image"
+               id="profileImage">
+          <input type="file" id="profileInput" class="profile-input" accept="image/*">
+          <div class="change-profile-btn" onclick="document.getElementById('profileInput').click()">✎</div>
+        </div>
+        <h1 class="title">IQC iPhone</h1>
+        <p class="subtitle">Lqc Made By Alan</p>
+      </div>
+      
+      <div class="input-group">
+        <label class="input-label">Waktu</label>
+        <input type="text" id="time" class="input-field" placeholder="18:30">
+      </div>
+      
+      <div class="input-group">
+        <label class="input-label">Baterai (%)</label>
+        <input type="number" id="battery" class="input-field" placeholder="75" min="0" max="100">
+      </div>
+      
+      <div class="input-group">
+        <label class="input-label">Operator</label>
+        <input type="text" id="carrier" class="input-field" placeholder="Telkomsel">
+      </div>
+      
+      <div class="input-group">
+        <label class="input-label">Pesan</label>
+        <input type="text" id="message" class="input-field" placeholder="Massukan text">
+      </div>
+      
+      <button class="btn" id="generateBtn">Buat Gambar</button>
+    </div>
+    
+    <div class="card loading" id="loadingCard">
+      <div class="spinner"></div>
+      <p class="loading-text">Membuat gambar...</p>
+    </div>
+    
+    <div class="card result" id="resultCard">
+      <h2 class="result-title">Gambar Siap!</h2>
+      <img id="resultImage" class="result-image" src="" alt="Hasil">
+      <a id="downloadLink" download="iqc-iphone.jpg">
+        <button class="btn">Download</button>
+      </a>
+      <button class="btn btn-secondary" onclick="resetForm()">Buat Lagi</button>
+    </div>
+  </div>
+
+  <script>
+    // Fungsi ganti profile
+    document.getElementById('profileInput').addEventListener('change', function(event) {
+      const file = event.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          document.getElementById('profileImage').src = e.target.result;
+        }
+        reader.readAsDataURL(file);
+      }
+    });
+
+    // Fungsi tampilkan state
+    function showState(state) {
+      document.getElementById('mainCard').style.display = state === 'main' ? 'block' : 'none';
+      document.getElementById('loadingCard').style.display = state === 'loading' ? 'flex' : 'none';
+      document.getElementById('resultCard').style.display = state === 'result' ? 'block' : 'none';
+    }
+    
+    // Fungsi generate gambar
+    function generateImage() {
+      const time = document.getElementById('time').value.trim();
+      const battery = document.getElementById('battery').value.trim();
+      const carrier = document.getElementById('carrier').value.trim();
+      const message = document.getElementById('message').value.trim();
+      
+      if (!time || !battery || !carrier || !message) {
+        alert('Harap lengkapi semua field!');
+        return;
+      }
+      
+      showState('loading');
+      
+      const url = `https://brat.siputzx.my.id/iphone-quoted?time=${encodeURIComponent(time)}&batteryPercentage=${battery}&carrierName=${encodeURIComponent(carrier)}&messageText=${encodeURIComponent(message)}&emojiStyle=apple`;
+      
+      const resultImage = document.getElementById('resultImage');
+      const downloadLink = document.getElementById('downloadLink');
+      
+      resultImage.src = url;
+      resultImage.onload = function() {
+        downloadLink.href = url;
+        showState('result');
+      };
+      
+      resultImage.onerror = function() {
+        alert('Gagal membuat gambar. Coba lagi.');
+        showState('main');
+      };
+    }
+    
+    // Fungsi reset form
+    function resetForm() {
+      document.getElementById('time').value = '';
+      document.getElementById('battery').value = '';
+      document.getElementById('carrier').value = '';
+      document.getElementById('message').value = '';
+      showState('main');
+    }
+    
+    // Event listener
+    document.getElementById('generateBtn').addEventListener('click', generateImage);
+    
+    document.addEventListener('keydown', function(event) {
+      if (event.key === 'Enter') {
+        generateImage();
+      }
+    });
+    
+    // Initialize
+    showState('main');
+  </script>
+</body>
+</html>
